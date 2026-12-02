@@ -5,6 +5,8 @@
 **Backend:** Node.js 22 · Express 5 · PostgreSQL (plain SQL with `pg`) · Zod · JWT auth · Google Gemini API
 **Frontend:** React 19 · Vite · Tailwind CSS · TanStack Query · BlockNote editor · Recharts
 
+**Live demo: [goalmate-us.onrender.com](https://goalmate-us.onrender.com)** · click **Try the live demo**, no sign-up needed. It runs on free hosting, so the first visit after a quiet period can take up to a minute to wake up.
+
 ![GoalMate landing page](docs/screenshots/landing.png)
 
 ---
@@ -141,6 +143,10 @@ Open http://localhost:5000. One server runs the API and the React app (with hot 
 1. **Database:** create a free project on [Neon](https://neon.tech) and copy its connection string. Change `sslmode=require` at the end to `sslmode=verify-full`.
 2. **App:** push this repository to GitHub. On [Render](https://render.com) choose **New → Blueprint** and select the repository; `render.yaml` describes the service. When asked, paste the Neon URL as `DATABASE_URL` and your Gemini key as `GEMINI_API_KEY`. `JWT_SECRET` is generated for you.
 3. The first start creates the tables. Render's free plan sleeps after 15 minutes without traffic, so the first request after a pause takes a little longer.
+
+Two lessons from deploying the live demo:
+- **Use a US region** (Oregon) for both Render and Neon. The free Gemini API refuses requests from some server locations: from Render's Singapore region every AI call failed with "User location is not supported".
+- **Use Neon's direct connection string, not the pooled one** (turn off "Connection pooling" in Neon's Connect dialog; the host must not contain `-pooler`). The server sets the session time zone when it connects, which the pooler may not accept.
 
 ## Project structure
 
